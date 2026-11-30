@@ -1,4 +1,4 @@
-#single level inheritance 
+#multi level inheritance 
 #parent/super/base class 
 class Person:
     def walk(self):
