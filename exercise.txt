@@ -331,3 +331,15 @@ Create class meter which extends Foot class
 Create class KM which extends meter class 
     and it getkm() method which return kilometer  
 
+file management
+----------------------------------------------------
+1) write a program to copy content of given file into another give file 
+
+2) count no of words 
+   count words which start with vowels
+   count words which start with consonants 
+   count digits 
+   display all these details  
+
+3) write a program to read all digits from digits.txt. read each every digit from file. if digit is odd then write it into odd.txt file else write it into even.txt file. skip zero if any. display content of odd.txt file and even.txt file 
+
