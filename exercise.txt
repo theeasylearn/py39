@@ -279,19 +279,21 @@ use package into another files, we need to call methods of all above modules
 
 Exception handling 
 ------------------------------------------------
-1) write a program to make sum of two list into third list. make sure both list are of same size. 
+1) write a program to make addition of two list into third list. make sure both list are of same size. handle exception for invalid value make sure program do addition of only valid values  
     number1 = [10,20,30]
     number2 = [11,12,13]
     result = [21,32,43]
 
-2) write a program to convert negative numbers into positive numbers in list.  also skip invalid values and empty values if any 
+2) write a program to convert negative numbers into positive numbers in list.  also skip invalid number and empty values if any using exception handling 
 
-3) write a program to accept weight from user in kg. calculate BMI(body to mass index) and display it. make sure weight is > 0 using raise Exception concept 
+3) write a program to accept weight from user in kg. calculate BMI(body to mass index) and display it. make sure weight is > 0 using raise Exception concept also ensure error handling for invalid values 
 
-4) write a program to accept comments from user as string. ensure comment must not have any below given bad words, if there is any bad words raise custom Exception ask user to re-enter without bad words. program should continue to work until user given comments without bad words .
+4) write a program to accept comments from user as string. ensure comment must not have any below given bad words, if there is any bad words raise custom Exception ask user to re-enter string without bad words. program should continue to work until user given comment without bad words .
     Use class keywords for custom Exception 
     bad words = ['abc','bcd','cde','xyz','zzz']
-    
+
+File management
+-----------------------------------------------------------------------    
 write a program to read numbers from numbers.txt file which has positive and negative number
     if number is positive, write it into positive.txt file 
     if number is negative, write it into negative.txt file 
