@@ -49,12 +49,9 @@ except NotADirectoryError:
 
 except OSError as error:
     print("Operating system error:", error)
-
 except KeyboardInterrupt:
     print("\nOperation cancelled by user")
-
 except EOFError:
     print("Input terminated unexpectedly")
-
 finally:
     print("Thank you")
