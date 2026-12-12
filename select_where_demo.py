@@ -27,5 +27,5 @@ else:
         age = row['age']
         email = row['email']
         mobile = row['mobile']
-        print(f"{id:<6} {name:36} {age:<6}  {email:40} {mobile:12}")
+        print(f"{id:<6} {name:36} {age:<6}  {email:40} {mobile:12}")d
     print(f"{count} rows fetched")
