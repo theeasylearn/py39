@@ -1,6 +1,6 @@
 #import module
-import mymath
-import currency as cr 
+import python.mymath as mymath
+import python.currency as cr 
 
 num = int(input("Enter number for square and qube"))
 square = mymath.getSquare(num)

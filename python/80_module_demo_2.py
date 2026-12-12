@@ -1,4 +1,4 @@
-import generator as gen
+import python.generator as gen
 otp = gen.generateOTP(8)
 print(otp)
 password = gen.generatePassword(20)
