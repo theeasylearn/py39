@@ -1,0 +1,5 @@
+1) create tables from project.txt file
+2) write code from main menu choice 
+3) write code for each menu choice(sub menu)
+4) use loop for main and sub menus
+

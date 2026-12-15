@@ -1,4 +1,4 @@
-import connection as cn 
+import python.connection as cn 
 
 sql = "select id,name,mobile,email,age from contact order by name"
 

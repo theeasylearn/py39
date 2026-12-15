@@ -1,5 +1,5 @@
 #step 1 import connection 
-import connection as cn 
+import python.connection as cn 
 
 # step 2 create a cursor
 cursor = cn.database.cursor()

@@ -1,4 +1,5 @@
 import mysql.connector as con 
+from mysql.connector import Error
 try:
     #create variables 
     hostname = "localhost"
@@ -13,3 +14,16 @@ except con.Error as e:
     print("Error occurred please read detail")
     print(e.errno)
     print(e.msg)
+
+#create function to run insert, update, and delete sql statement
+def runSQL(sql, values):
+    cursor = database.cursor()
+    try:
+        cursor.execute(sql, values)
+        database.commit()
+    except Error as e:
+        print(e.errno)
+        print(e.msg)
+        print("oops something went wrong, please contact developer")
+    finally:
+        cursor.close()
