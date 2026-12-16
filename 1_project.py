@@ -30,9 +30,18 @@ while True:
         elif sub_choice == 2:
              print("update tour")
         elif sub_choice == 3:
-             print(" insert delete tour")
+             print(" delete tour")
         elif sub_choice == 4:
-             print(" insert view tour")
+            sql = "select id,title,destination,start_date,end_date,total_seats,price from tours"
+            cursor = cn.database.cursor(dictionary=True)
+            cursor.execute(sql)
+            table = cursor.fetchall()
+            print(f"{'id':<8} {'title':36} {'destination':20} {'start_date'} {'end_date'} {'total_seats':<10} {'price':5}")
+            print("-"*100)
+            for row in table: #this for loop fetch dictionary from list of dictionary
+               
+               output = f"{row['id']:<8} {row['title']:36} {row['destination']:20} {row['start_date']} {row['end_date']} {row['total_seats']:<10} {row['price']:5}"
+               print(output)
         elif sub_choice == 0:
              print("return to main menu")
              break # stop inner loop
