@@ -27,3 +27,21 @@ def runSQL(sql, values):
         print("oops something went wrong, please contact developer")
     finally:
         cursor.close()
+
+#crate function to run select statement
+def fetchData(sql,values=None):
+    cursor = database.cursor(dictionary=True)
+    try:
+        if values == None:
+            cursor.execute(sql)
+        else:
+            cursor.execute(sql,values)
+    except Error as e:
+        print(e.errno)
+        print(e.msg)
+        print("oops something went wrong, please contact developer")
+        return None
+    else:
+        table = cursor.fetchall()
+        return table 
+        

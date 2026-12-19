@@ -1,3 +1,4 @@
+from datetime import datetime as dt 
 import connection as cn 
 while True:
     print("Press 1 for tour management")
@@ -32,16 +33,24 @@ while True:
         elif sub_choice == 3:
              print(" delete tour")
         elif sub_choice == 4:
-            sql = "select id,title,destination,start_date,end_date,total_seats,price from tours"
-            cursor = cn.database.cursor(dictionary=True)
-            cursor.execute(sql)
-            table = cursor.fetchall()
-            print(f"{'id':<8} {'title':36} {'destination':20} {'start_date'} {'end_date'} {'total_seats':<10} {'price':5}")
-            print("-"*100)
-            for row in table: #this for loop fetch dictionary from list of dictionary
-               
-               output = f"{row['id']:<8} {row['title']:36} {row['destination']:20} {row['start_date']} {row['end_date']} {row['total_seats']:<10} {row['price']:5}"
-               print(output)
+            start = 0
+            while True:
+                sql = "select id,title,destination,start_date,end_date,total_seats,price from tours limit %s,10"
+                values = [start]
+                table = cn.fetchData(sql,values)
+                if table != None and len(table) > 0:
+                    start+=10
+                    print(f"{'id':<6} {'title':28} {'destination':20} {'start_date':12} {'end_date':12} {'total_seats':>10} {'price':>9}")
+                    print("-"*100)
+                    for row in table: #this for loop fetch dictionary from list of dictionary
+                        row['start_date'] = row['start_date'].strftime("%d-%m-%y")
+                        row['end_date'] = row['end_date'].strftime("%d-%m-%y")
+
+                        output = f"{row['id']:<6} {row['title']:28} {row['destination']:20} {row['start_date']:12} {row['end_date']:12} {row['total_seats']:>10} {row['price']:>9}"
+                        print(output)
+                    key = input("press any key to continue")
+                else:
+                    break
         elif sub_choice == 0:
              print("return to main menu")
              break # stop inner loop

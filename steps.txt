@@ -3,3 +3,4 @@
 3) write code for each menu choice(sub menu)
 4) use loop for main and sub menus
 5) develop runSQL method that will execute insert, update, delete sql statement & use it in project. 
+6) display tours data 
