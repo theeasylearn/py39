@@ -1,5 +1,45 @@
 from datetime import datetime as dt 
 import connection as cn 
+#create function that display tours 
+def displayTour():
+    start = 0
+    while True:
+        sql = "select id,title,destination,start_date,end_date,total_seats,price from tours where is_deleted=0 order by id desc limit %s,10"
+        values = [start]
+        table = cn.fetchData(sql,values)
+        if table != None and len(table) > 0:
+            start+=10
+            print(f"{'id':<6} {'title':28} {'destination':20} {'start_date':12} {'end_date':12} {'total_seats':>10} {'price':>9}")
+            print("-"*100)
+            for row in table: #this for loop fetch dictionary from list of dictionary
+                row['start_date'] = row['start_date'].strftime("%d-%m-%y")
+                row['end_date'] = row['end_date'].strftime("%d-%m-%y")
+
+                output = f"{row['id']:<6} {row['title']:28} {row['destination']:20} {row['start_date']:12} {row['end_date']:12} {row['total_seats']:>10} {row['price']:>9}"
+                print(output)
+            key = input("press any key to continue")
+        else:
+            break
+def isTourExists(tour_id):
+    #check whether tour_id exists or not 
+    sql = "select id from tours where id=%s and is_deleted=0"
+    values = [tour_id]
+    table = cn.fetchData(sql,values) #fetch data method return list
+    if len(table) == 0:
+        print("no tour found")
+        return -1
+    else: 
+        return 1    
+def acceptTourInput():
+    title = input("Enter tour title: ")
+    destination = input("Enter destination: ")
+    start_date = input("Enter start date (YYYY-MM-DD): ")
+    end_date = input("Enter end date (YYYY-MM-DD): ")
+    total_seats = int(input("Enter total seats: "))
+    price = float(input("Enter price: "))
+    description = input("Enter description: ")
+    return title,destination,start_date,end_date,total_seats,price,description
+
 while True:
     print("Press 1 for tour management")
     print("Press 2 for transaction management")
@@ -16,41 +56,33 @@ while True:
         sub_choice = int(input("Enter your choice"))
         if sub_choice == 1:
              sql = "insert into tours (title,destination,start_date,end_date,total_seats,price,description) values (%s,%s,%s,%s,%s,%s,%s)"
-             title = input("Enter tour title: ")
-             destination = input("Enter destination: ")
-             start_date = input("Enter start date (YYYY-MM-DD): ")
-             end_date = input("Enter end date (YYYY-MM-DD): ")
-             total_seats = int(input("Enter total seats: "))
-             price = float(input("Enter price: "))
-             description = input("Enter description: ")
+             title,destination,start_date,end_date,total_seats,price,description = acceptTourInput()
              values = [title,destination,start_date,end_date,total_seats,price,description]
              cn.runSQL(sql,values)
              print("Tour inserted successfully.....")
              key = input("Press any key to continue")
 
         elif sub_choice == 2:
-             print("update tour")
+            #update tour
+            displayTour()
+            tour_id = int(input("Enter tour id to delete tour"))
+            if isTourExists(tour_id):
+                title,destination,start_date,end_date,total_seats,price,description = acceptTourInput()         
+                sql = "update tours set title=%s, destination=%s, start_date=%s, end_date=%s, total_seats=%s, price=%s, description=%s where id=%s"
+                values = [title,destination,start_date,end_date,total_seats,price,description,tour_id]
+                cn.runSQL(sql,values)
+                print("Tour has been updated successfully")
         elif sub_choice == 3:
-             print(" delete tour")
-        elif sub_choice == 4:
-            start = 0
-            while True:
-                sql = "select id,title,destination,start_date,end_date,total_seats,price from tours limit %s,10"
-                values = [start]
-                table = cn.fetchData(sql,values)
-                if table != None and len(table) > 0:
-                    start+=10
-                    print(f"{'id':<6} {'title':28} {'destination':20} {'start_date':12} {'end_date':12} {'total_seats':>10} {'price':>9}")
-                    print("-"*100)
-                    for row in table: #this for loop fetch dictionary from list of dictionary
-                        row['start_date'] = row['start_date'].strftime("%d-%m-%y")
-                        row['end_date'] = row['end_date'].strftime("%d-%m-%y")
+            displayTour()
+            tour_id = int(input("Enter tour id to delete tour"))
+            if isTourExists(tour_id) == 1:
+                sql = "update tours set is_deleted=1 where id=%s"
+                values = [tour_id]
+                cn.runSQL(sql,values)
+                print("tour has been deleted successfully")
 
-                        output = f"{row['id']:<6} {row['title']:28} {row['destination']:20} {row['start_date']:12} {row['end_date']:12} {row['total_seats']:>10} {row['price']:>9}"
-                        print(output)
-                    key = input("press any key to continue")
-                else:
-                    break
+        elif sub_choice == 4:
+             displayTour()
         elif sub_choice == 0:
              print("return to main menu")
              break # stop inner loop
