@@ -7,3 +7,4 @@
 7) develop function to display data fetchData
 8) do delete operation 
 9) do update operation 
+10) insert new record into transaction table

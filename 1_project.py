@@ -91,19 +91,57 @@ while True:
     elif choice == 2:
         while True:
             print("Press 1 to insert new transaction")
+            
             print("Press 2 to update  transaction")
             print("Press 3 to delete transaction")
             print("Press 4 to display transaction")
             print("Press 0 to return to main menu ")
             sub_choice = int(input("Enter your choice"))
             if sub_choice == 1:
-                print(" insert new transaction")
+                displayTour()
+                tour_id = int(input("Enter tour id for transaction"))
+                if isTourExists(tour_id):
+                    transaction_date = input("Enter transaction date ")
+                    party_name = input("Enter party name")
+                    amount = int(input("Enter amount"))
+                    transaction_type = input("\nPress 1 for income \nPress 2 for expense")
+                    mode = input("Payment mode (Cash/UPI/cheque/Bank Transfer)")
+                    remarks = input("Enter remarks")
+                    sql = "insert into transactions (tour_id, transaction_date, transaction_type, party_name, amount, payment_mode, remarks) values (%s,%s,%s,%s,%s,%s,%s)"
+                    values = [tour_id,transaction_date,transaction_type,party_name,amount,mode,remarks]
+                    cn.runSQL(sql,values)
+                    print("Transaction added successfully ")
+
             elif sub_choice == 2:
-                print(" insert update transaction")
+                print("update transaction")
             elif sub_choice == 3:
-                print(" insert delete transaction")
+                print("delete transaction")
             elif sub_choice == 4:
-                print(" insert view transaction")
+                displayTour()
+                tour_id = int(input("Enter tour id for transaction"))
+                if isTourExists(tour_id):
+                    sql = "select * from transactions where tour_id = %s and is_deleted = 0"
+                    values = [tour_id]
+                    tables = cn.fetchData(sql,values)
+                    if len(tables) == 0:
+                        print("Transaction not found")
+                    else:
+                        print(f"{'transaction_date':<12} {'transaction_type':12} {'party_name':24} {'amount':<12} {'payment_mode':18} {'remarks'}")
+                        print("-"*100)
+                        income_total = 0
+                        expense_total = 0 
+                        for row in tables:
+                            row['transaction_date'] = row['transaction_date'].strftime("%d-%m-%y")
+                            print(f"{row['transaction_date']:<12} {row['transaction_type']:12} {row['party_name']:24} {row['amount']:<12} {row['payment_mode']:18} {row['remarks']}")
+                            if row['transaction_type'] == 'Income':
+                                income_total = income_total + row['amount']
+                            if row['transaction_type'] == 'Expense':  
+                                expense_total = expense_total + row['amount']
+                        print("-"*100)
+                        print(f"total Income = {income_total}")
+                        print(f"total expense = {expense_total}")
+                        print(f"profit/loss = {income_total - expense_total}")
+
             elif sub_choice == 0:
                 print("return to main menu")
                 break # stop inner loop
