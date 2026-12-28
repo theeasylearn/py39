@@ -180,7 +180,28 @@ while True:
             print("Press 0 to return to main menu")
             sub_choice = int(input("Enter your choice"))
             if sub_choice == 1:
-                print("view current month transaction")
+                report_choice = int(input("Press 1 for all transaction\nPress 2 for specific tour transaction"))
+                if report_choice == 1:
+                    sql = "SELECT tr.title,t.* FROM transactions t, tours tr WHERE t.tour_id = tr.id and MONTH(transaction_date) = MONTH(CURDATE()) AND YEAR(transaction_date) = YEAR(CURDATE()) AND t.is_deleted = 0 ORDER BY transaction_date DESC;"
+                    values = None
+                elif report_choice == 2:
+                    displayTour()
+                    tour_id = int(input("Enter tour id"))
+                    sql = "SELECT tr.title,t.* FROM transactions t, tours tr WHERE t.tour_id = tr.id and tour_id=%s and MONTH(transaction_date) = MONTH(CURDATE()) AND YEAR(transaction_date) = YEAR(CURDATE()) AND t.is_deleted = 0 ORDER BY transaction_date DESC;"
+                    values = [tour_id]
+                else:
+                    print("invalid choice")
+                if report_choice == 1 or report_choice == 2:
+                    table = cn.fetchData(sql,values)
+                    print(len(table))
+                    if len(table) == 0:
+                        print("No transaction found")
+                    else:
+                        print(f"{'id':<4} {'tran date':10} {'title':24} {'party_name':30} {'transaction_type':10}  {'amount':>12} {'mode':12}")
+                        print("-"*100)
+                        for row in table:
+                            row['transaction_date'] = dt.strftime(row['transaction_date'],"%d-%m-%Y")
+                            print(f"{row['id']:<4} {row['transaction_date']:10} {row['title']:24} {row['party_name']:30} {row['transaction_type']:10}  {row['amount']:>12} {row['payment_mode']:12}")
             elif sub_choice == 2:
                 print("view last 4 month transaction")
             elif sub_choice == 3:
