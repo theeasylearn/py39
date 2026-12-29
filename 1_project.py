@@ -199,15 +199,120 @@ while True:
                     else:
                         print(f"{'id':<4} {'tran date':10} {'title':24} {'party_name':30} {'transaction_type':10}  {'amount':>12} {'mode':12}")
                         print("-"*100)
+                        income_total = 0
+                        expense_total = 0
                         for row in table:
                             row['transaction_date'] = dt.strftime(row['transaction_date'],"%d-%m-%Y")
                             print(f"{row['id']:<4} {row['transaction_date']:10} {row['title']:24} {row['party_name']:30} {row['transaction_type']:10}  {row['amount']:>12} {row['payment_mode']:12}")
+                            if row['transaction_type'] == 'Expense':
+                                expense_total = expense_total + row['amount']
+                            elif row['transaction_type'] == 'Income':
+                                income_total = income_total + row['amount']
+
+                        print(f"Income Total = {income_total} Expense Total = {expense_total}")
+                        if income_total>expense_total:
+                            print("Profit ",(income_total - expense_total))
+                        else:
+                            print("Loss ",(expense_total - income_total))
+
             elif sub_choice == 2:
                 print("view last 4 month transaction")
+                report_choice = int(input("Press 1 for all transaction\nPress 2 for specific tour transaction"))
+                if report_choice == 1:
+                    sql = "SELECT tr.title, t.* FROM transactions t JOIN tours tr ON t.tour_id = tr.id WHERE t.transaction_date >= DATE_SUB(CURDATE(), INTERVAL 120 DAY) AND t.transaction_date <= CURDATE() AND t.is_deleted = 0 ORDER BY t.transaction_date DESC;"
+                    values = None
+                elif report_choice == 2:
+                    displayTour()
+                    tour_id = int(input("Enter tour id"))
+                    sql = "SELECT tr.title, t.* FROM transactions t JOIN tours tr ON t.tour_id = tr.id WHERE tour_id=%s and t.transaction_date >= DATE_SUB(CURDATE(), INTERVAL 120 DAY) AND t.transaction_date <= CURDATE() AND t.is_deleted = 0 ORDER BY t.transaction_date DESC;"
+                    values = [tour_id]
+                else:
+                    print("invalid choice")
+                if report_choice == 1 or report_choice == 2:
+                    table = cn.fetchData(sql,values)
+                    print(len(table))
+                    if len(table) == 0:
+                        print("No transaction found")
+                    else:
+                        print(f"{'id':<4} {'tran date':10} {'title':24} {'party_name':30} {'transaction_type':10}  {'amount':>12} {'mode':12}")
+                        print("-"*100)
+                        income_total = 0
+                        expense_total = 0
+                        for row in table:
+                            row['transaction_date'] = dt.strftime(row['transaction_date'],"%d-%m-%Y")
+                            print(f"{row['id']:<4} {row['transaction_date']:10} {row['title']:24} {row['party_name']:30} {row['transaction_type']:10}  {row['amount']:>12} {row['payment_mode']:12}")
+                            if row['transaction_type'] == 'Expense':
+                                expense_total = expense_total + row['amount']
+                            elif row['transaction_type'] == 'Income':
+                                income_total = income_total + row['amount']
+
+                        print(f"Income Total = {income_total} Expense Total = {expense_total}")
+                        if income_total>expense_total:
+                            print("Profit ",(income_total - expense_total))
+                        else:
+                            print("Loss ",(expense_total - income_total))
             elif sub_choice == 3:
-                print("view last 1 year transaction")
+                report_choice = int(input("Press 1 for all transaction\nPress 2 for specific tour transaction"))
+                if report_choice == 1:
+                    sql = "SELECT tr.title, t.* FROM transactions t JOIN tours tr ON t.tour_id = tr.id WHERE t.transaction_date >= DATE_SUB(CURDATE(), INTERVAL 365 DAY) AND t.transaction_date <= CURDATE() AND t.is_deleted = 0 ORDER BY t.transaction_date DESC;"
+                    values = None
+                elif report_choice == 2:
+                    displayTour()
+                    tour_id = int(input("Enter tour id"))
+                    sql = "SELECT tr.title, t.* FROM transactions t JOIN tours tr ON t.tour_id = tr.id WHERE tour_id=%s and t.transaction_date >= DATE_SUB(CURDATE(), INTERVAL 365 DAY) AND t.transaction_date <= CURDATE() AND t.is_deleted = 0 ORDER BY t.transaction_date DESC;"
+                    values = [tour_id]
+                else:
+                    print("invalid choice")
+                if report_choice == 1 or report_choice == 2:
+                    table = cn.fetchData(sql,values)
+                    print(len(table))
+                    if len(table) == 0:
+                        print("No transaction found")
+                    else:
+                        print(f"{'id':<4} {'tran date':10} {'title':24} {'party_name':30} {'transaction_type':10}  {'amount':>12} {'mode':12}")
+                        print("-"*100)
+                        income_total = 0
+                        expense_total = 0
+                        for row in table:
+                            row['transaction_date'] = dt.strftime(row['transaction_date'],"%d-%m-%Y")
+                            print(f"{row['id']:<4} {row['transaction_date']:10} {row['title']:24} {row['party_name']:30} {row['transaction_type']:10}  {row['amount']:>12} {row['payment_mode']:12}")
+                            if row['transaction_type'] == 'Expense':
+                                expense_total = expense_total + row['amount']
+                            elif row['transaction_type'] == 'Income':
+                                income_total = income_total + row['amount']
+
+                        print(f"Income Total = {income_total} Expense Total = {expense_total}")
+                        if income_total>expense_total:
+                            print("Profit ",(income_total - expense_total))
+                        else:
+                            print("Loss ",(expense_total - income_total))
             elif sub_choice == 4:
-                print("view last specific tour's transaction")
+                displayTour()
+                tour_id = int(input("Enter tour id"))
+                sql = "SELECT tr.title, t.* FROM transactions t JOIN tours tr ON t.tour_id = tr.id WHERE tour_id=%s and t.is_deleted = 0 ORDER BY t.transaction_date DESC;"
+                values = [tour_id]
+                table = cn.fetchData(sql,values)
+                print(len(table))
+                if len(table) == 0:
+                    print("No transaction found")
+                else:
+                    print(f"{'id':<4} {'tran date':10} {'title':24} {'party_name':30} {'transaction_type':10}  {'amount':>12} {'mode':12}")
+                    print("-"*100)
+                    income_total = 0
+                    expense_total = 0
+                    for row in table:
+                        row['transaction_date'] = dt.strftime(row['transaction_date'],"%d-%m-%Y")
+                        print(f"{row['id']:<4} {row['transaction_date']:10} {row['title']:24} {row['party_name']:30} {row['transaction_type']:10}  {row['amount']:>12} {row['payment_mode']:12}")
+                        if row['transaction_type'] == 'Expense':
+                            expense_total = expense_total + row['amount']
+                        elif row['transaction_type'] == 'Income':
+                            income_total = income_total + row['amount']
+
+                    print(f"Income Total = {income_total} Expense Total = {expense_total}")
+                    if income_total>expense_total:
+                        print("Profit ",(income_total - expense_total))
+                    else:
+                        print("Loss ",(expense_total - income_total))
             elif sub_choice == 0:
                 print("return to main menu")
                 break # stop inner loop
