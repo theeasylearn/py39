@@ -1,5 +1,5 @@
 from datetime import datetime as dt 
-import connection as cn 
+import project.connection as cn 
 #create function that display tours 
 def displayTour():
     start = 0
